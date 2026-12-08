@@ -1,0 +1,417 @@
+/* ============================================================
+   雷神 / LEISHEN — 品牌皮肤
+   深空蓝紫 + 电光青，与 logo 的雷暴/瞳孔意象保持一致。
+   只覆盖设计令牌与少量装饰类，不改 shadcn 组件行为。
+   ============================================================ */
+
+:root,
+.dark {
+  color-scheme: dark;
+
+  --background: #05070f;
+  --foreground: #e7ecff;
+
+  --card: #0b1120;
+  --card-foreground: #e7ecff;
+  --popover: #0b1120;
+  --popover-foreground: #e7ecff;
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #121a2e;
+  --secondary-foreground: #dbe3ff;
+
+  --muted: #0f1627;
+  --muted-foreground: #8491ae;
+  --accent: #151f38;
+  --accent-foreground: #eef2ff;
+  --destructive: #fb7185;
+
+  --border: rgba(148, 163, 255, 0.14);
+  --input: rgba(148, 163, 255, 0.2);
+  --ring: #8b5cf6;
+
+  --chart-1: #8b5cf6;
+  --chart-2: #38bdf8;
+  --chart-3: #22d3ee;
+  --chart-4: #c084fc;
+  --chart-5: #818cf8;
+
+  --sidebar: #070b15;
+  --sidebar-foreground: #dfe6ff;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #111a30;
+  --sidebar-accent-foreground: #eef2ff;
+  --sidebar-border: rgba(148, 163, 255, 0.13);
+  --sidebar-ring: #8b5cf6;
+
+  --severity-critical: #fb7185;
+  --severity-high: #fb923c;
+  --severity-medium: #fbbf24;
+  --severity-low: #38bdf8;
+
+  --leishen-violet: #8b5cf6;
+  --leishen-violet-soft: #a78bfa;
+  --leishen-cyan: #38bdf8;
+  --leishen-ink: #05070f;
+}
+
+html {
+  background: #05070f;
+}
+
+body {
+  background-color: #05070f;
+  background-image:
+    radial-gradient(900px 520px at 8% -12%, rgba(124, 92, 255, 0.16), transparent 62%),
+    radial-gradient(760px 500px at 96% -8%, rgba(56, 189, 248, 0.1), transparent 58%),
+    radial-gradient(1100px 700px at 52% 118%, rgba(99, 102, 241, 0.09), transparent 60%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(148, 163, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 20%, transparent 78%);
+}
+
+/* Keep application content above the grid, but let the shell use fixed positioning. */
+[data-slot="sidebar-wrapper"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 侧栏 ---------- */
+[data-slot="sidebar-inner"] {
+  background:
+    linear-gradient(180deg, rgba(10, 15, 29, 0.98), rgba(5, 8, 16, 0.99)),
+    radial-gradient(420px 280px at 20% 0%, rgba(124, 92, 255, 0.12), transparent 70%);
+  border-right: 1px solid rgba(148, 163, 255, 0.11);
+  box-shadow: 18px 0 60px -42px rgba(0, 0, 0, 0.95);
+}
+
+[data-slot="sidebar-header"] {
+  padding: 0.85rem 0.75rem 0.7rem;
+  border-bottom: 1px solid rgba(148, 163, 255, 0.08);
+}
+
+[data-slot="sidebar-menu-button"] {
+  border-radius: 9px;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+[data-slot="sidebar-menu-button"]:hover {
+  background: rgba(124, 92, 255, 0.09);
+  color: #ffffff;
+}
+
+[data-slot="sidebar-menu-button"][data-active="true"] {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.2), rgba(56, 189, 248, 0.04));
+  color: #ffffff;
+  box-shadow: inset 2px 0 0 var(--leishen-violet);
+}
+
+[data-slot="sidebar-footer"] {
+  border-top: 1px solid rgba(148, 163, 255, 0.08);
+}
+
+/* ---------- 顶栏 ---------- */
+.leishen-topbar {
+  background: rgba(6, 9, 18, 0.72) !important;
+  border-bottom-color: rgba(148, 163, 255, 0.1) !important;
+  box-shadow: 0 10px 30px -26px rgba(0, 0, 0, 0.9);
+}
+
+.leishen-topbar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.08);
+  color: #c4b5fd;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.leishen-topbar-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+}
+
+/* ---------- 卡片 / 表格 / 输入 ---------- */
+[data-slot="card"] {
+  background:
+    linear-gradient(180deg, rgba(14, 20, 39, 0.92), rgba(8, 12, 24, 0.92));
+  border-color: rgba(148, 163, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 50px -42px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+[data-slot="card"]:hover {
+  border-color: rgba(139, 92, 246, 0.22);
+}
+
+[data-slot="button"][data-variant="default"],
+[data-slot="button"].bg-primary {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6 55%, #6366f1);
+  box-shadow: 0 8px 24px -14px rgba(124, 58, 237, 0.9);
+}
+
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"] {
+  background-color: rgba(5, 8, 16, 0.72);
+}
+
+[data-slot="table-row"]:hover {
+  background: rgba(124, 92, 255, 0.045);
+}
+
+/* ---------- 雷神品牌组件 ---------- */
+.leishen-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.leishen-mark {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(124, 92, 255, 0.4), rgba(5, 8, 16, 0.15) 68%);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.34),
+    0 0 26px rgba(124, 92, 255, 0.32),
+    inset 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+.leishen-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+.leishen-wordmark {
+  display: block;
+  overflow: hidden;
+  color: #f4f1ff;
+  font-size: 19px;
+  font-weight: 760;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 22px rgba(139, 92, 246, 0.55);
+}
+
+.leishen-wordmark-sub {
+  display: block;
+  margin-top: 0.22rem;
+  overflow: hidden;
+  color: #7f8cab;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leishen-brand:hover .leishen-wordmark {
+  color: #ffffff;
+}
+
+[data-collapsible="icon"] .leishen-brand {
+  justify-content: center;
+}
+
+[data-collapsible="icon"] .leishen-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+/* ---------- Dashboard hero ---------- */
+.leishen-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  border: 1px solid rgba(139, 92, 246, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(540px 220px at 6% 0%, rgba(124, 92, 255, 0.25), transparent 66%),
+    radial-gradient(460px 240px at 96% 110%, rgba(56, 189, 248, 0.13), transparent 64%),
+    linear-gradient(120deg, rgba(16, 22, 43, 0.96), rgba(7, 11, 22, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 28px 70px -52px rgba(0, 0, 0, 1);
+}
+
+.leishen-hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -90px;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 46px rgba(139, 92, 246, 0.035),
+    0 0 0 92px rgba(56, 189, 248, 0.025);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.leishen-hero-mark {
+  width: 102px;
+  height: 102px;
+  flex: 0 0 auto;
+  border-radius: 20px;
+  filter: drop-shadow(0 0 28px rgba(124, 92, 255, 0.45));
+  mix-blend-mode: screen;
+}
+
+.leishen-eyebrow {
+  color: #a78bfa;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.leishen-hero-title {
+  margin: 0.28rem 0 0.3rem;
+  color: #f7f5ff;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.12;
+  text-shadow: 0 0 34px rgba(139, 92, 246, 0.45);
+}
+
+.leishen-hero-sub {
+  max-width: 54ch;
+  margin: 0;
+  color: #a7b2ca;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.leishen-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(148, 163, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(8, 12, 24, 0.6);
+  color: #b8c4e0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.leishen-tag-accent {
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+}
+
+/* ---------- 登录页 ---------- */
+.leishen-login-art {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(640px 520px at 48% 38%, rgba(124, 92, 255, 0.22), transparent 68%),
+    linear-gradient(160deg, #080d1c, #04060d 72%);
+}
+
+.leishen-login-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, rgba(4, 6, 13, 0.92) 100%);
+  pointer-events: none;
+}
+
+.leishen-login-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 44px 64px 220px;
+  object-fit: contain;
+  object-position: center 42%;
+  border-radius: 36px;
+  opacity: 0.82;
+  mix-blend-mode: screen;
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.14),
+    0 40px 90px -54px rgba(0, 0, 0, 1);
+  transform: scale(1.04);
+}
+
+.leishen-auth-panel {
+  background:
+    radial-gradient(760px 560px at 62% 30%, rgba(124, 92, 255, 0.11), transparent 64%),
+    radial-gradient(480px 360px at 88% 84%, rgba(56, 189, 248, 0.07), transparent 70%),
+    #05070f;
+}
+
+.leishen-login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  padding: 34px 34px 30px;
+  border: 1px solid rgba(148, 163, 255, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(14, 20, 39, 0.92), rgba(7, 10, 20, 0.94));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 40px 100px -60px rgba(0, 0, 0, 1);
+  backdrop-filter: blur(16px);
+}
+
+/* ---------- 滚动条 / 选中文本 ---------- */
+* {
+  scrollbar-color: rgba(124, 92, 255, 0.35) transparent;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.4);
+  color: #ffffff;
+}

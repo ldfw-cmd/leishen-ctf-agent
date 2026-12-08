@@ -1,0 +1,55 @@
+# secrets / runtime
+.env
+.env.*
+!.env.example
+config.json
+secrets.local.json
+jwt.key
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# local deploy bundle
+deploy/windows/artex-embed.exe
+deploy/windows/artex-embed-old.exe
+deploy/windows/pg/
+deploy/windows/pgdata/
+deploy/windows/data/
+deploy/windows/tmp/
+deploy/windows/config.json
+deploy/windows/secrets.local.json
+
+# frontend
+web/node_modules/
+web/.next/
+web/out/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+.vercel/
+
+# backend build outputs
+/server/webui/dist/
+/artex
+/artex.exe
+/artex-embed
+/artex-embed.exe
+/dist/
+
+# local data / caches
+data/
+pgdata/
+pg/
+tmp/
+gocache/
+gopath/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# editor / tools
+.idea/
+.vscode/
+.playwright-mcp/
+.playwright-cli/
