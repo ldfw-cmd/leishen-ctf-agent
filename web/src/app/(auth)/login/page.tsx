@@ -98,12 +98,12 @@ export default function LoginPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo-mark.png" alt="雷神" width={1024} height={1024} />
         <div className="relative z-10">
-          <div className="leishen-eyebrow">LEISHEN // AUTONOMOUS CTF AGENT</div>
+          <div className="leishen-eyebrow">LEISHEN // AUTONOMOUS PENTEST AGENT</div>
           <h1 className="mt-2 text-5xl font-bold tracking-[0.18em] text-white">雷神</h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-slate-300">
-            本地优先的 CTF 自主解题智能体。规划、工具、证据链闭环，
+            本地优先的授权渗透测试与漏洞挖掘智能体。
             <br />
-            每一步都经规则、裁判与人工三层防护。
+            资产梳理、漏洞验证、证据链闭环，每一步都经三层防护。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="leishen-tag leishen-tag-accent">LOCAL ONLY</span>
@@ -126,7 +126,7 @@ export default function LoginPage() {
             </span>
             <span>
               <span className="leishen-wordmark">雷神</span>
-              <span className="leishen-wordmark-sub">LEISHEN · CTF AGENT</span>
+              <span className="leishen-wordmark-sub">LEISHEN · PENTEST AGENT</span>
             </span>
           </div>
 

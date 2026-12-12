@@ -40,7 +40,7 @@ const banner = `
 // printBanner writes the startup banner + version/runtime info to stdout.
 func printBanner(addr string) {
 	fmt.Print(banner)
-	fmt.Println("  CTF 夺旗作战平台 · 拿到 flag 才算完成")
+	fmt.Println("  授权渗透测试与漏洞挖掘平台 · 证据优先，范围可控")
 	fmt.Printf("  版本 %s  ·  %s/%s  ·  %s  ·  监听 %s\n\n",
 		version, runtime.GOOS, runtime.GOARCH, runtime.Version(), addr)
 }

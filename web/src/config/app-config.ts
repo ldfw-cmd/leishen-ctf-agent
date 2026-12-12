@@ -7,7 +7,7 @@ export const APP_CONFIG = {
   version: packageJson.version,
   copyright: `© ${currentYear}, 雷神 · LEISHEN.`,
   meta: {
-    title: "雷神 · LEISHEN — 自主 CTF 解题智能体",
-    description: "本地优先的 CTF 自主解题与授权安全验证控制台，规则、裁判、人工三层防护。",
+    title: "雷神 · LEISHEN — 自主渗透测试智能体",
+    description: "本地优先的授权渗透测试与漏洞挖掘控制台，资产梳理、证据链、规则 / 裁判 / 人工三层防护。",
   },
 };

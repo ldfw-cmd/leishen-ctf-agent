@@ -73,7 +73,7 @@ export default function SetupPage() {
           <div className="leishen-eyebrow">LEISHEN // FIRST RUN</div>
           <h1 className="mt-2 text-5xl font-bold tracking-[0.18em] text-white">雷神</h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-slate-300">
-            第一次启动。设置一个登录密码，进入你的本地 CTF 作战台。
+            第一次启动。设置一个登录密码，进入你的本地渗透测试作战台。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="leishen-tag leishen-tag-accent">LOCAL ONLY</span>
@@ -92,7 +92,7 @@ export default function SetupPage() {
             </span>
             <span>
               <span className="leishen-wordmark">雷神</span>
-              <span className="leishen-wordmark-sub">LEISHEN · CTF AGENT</span>
+              <span className="leishen-wordmark-sub">LEISHEN · PENTEST AGENT</span>
             </span>
           </div>
           <div className="space-y-3">

@@ -459,8 +459,8 @@ export const taskMessages = {
   ],
   "taskUI.seedIntent": ["直接下发首个意图（描述+目标）", "Send the first intent directly (description + goal)"],
   "taskUI.seedIntentHelp": [
-    "开启后创建即把「描述+目标」作为一条意图下发，worker 免等首轮规划直接开跑，跑完再由 planner 接手判定/补充。CTF 等常一个 work 直接解决的场景推荐开启；关闭则走标准的先规划再执行。",
-    "Immediately send the description and goal as the first intent so a Worker can start before the first planning cycle. The Planner reviews and follows up afterward. Useful for CTF tasks that often need one work item. When disabled, planning runs before execution.",
+    "开启后创建即把「描述+目标」作为一条意图下发，worker 免等首轮规划直接开跑，跑完再由 planner 接手判定/补充。单点漏洞验证等通常一个 work 就能解决的场景推荐开启；关闭则走标准的先规划再执行。",
+    "Immediately send the description and goal as the first intent so a Worker can start before the first planning cycle. The Planner reviews and follows up afterward. Useful for single-finding validation that often needs one work item. When disabled, planning runs before execution.",
   ],
   "taskUI.coverage": ["资产覆盖度功能", "Asset coverage"],
   "taskUI.coverageHelp": [

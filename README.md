@@ -1,6 +1,6 @@
 # 雷神 · LEISHEN
 
-> 本地优先的 CTF 自主解题控制台。规划、工具调用、证据链与报告闭环，
+> 本地优先的授权渗透测试与漏洞挖掘控制台。资产梳理、漏洞验证、证据链与报告闭环，
 > 每一步都经过规则、LLM 裁判与人工审批三层防护。
 
 雷神是基于开源项目 ARTEX 的二次开发版：保留其 Planner / Worker / Guard /
@@ -12,7 +12,7 @@
 
 ## 功能
 
-- **CTF 作战台**：任务、对话、资产、发现、流量、请求重发、Skill、MCP 工具链
+- **渗透测试作战台**：任务、对话、资产、发现、流量、请求重发、Skill、MCP 工具链
 - **多 Agent**：Planner 编排，Worker 并行侦察 / 验证 / 报告
 - **三层防护**：规则 → LLM 裁判 → 人工审批，拒绝动作也进入证据链
 - **可复现发现**：每次请求 / 响应落盘，报告可追溯
@@ -44,7 +44,7 @@ Key 只保存在本机数据库 `llm_profiles.api_key`，不会上传。
 本仓库**不包含** API Key、`.env`、`jwt.key`、数据库或运行日志。
 首次运行需要你自己配置 PostgreSQL、LLM Provider 和 API Key。
 
-- 仅用于自有系统或已获得明确书面授权的 CTF / 安全验证目标。
+- 仅用于自有系统或已获得明确书面授权的渗透测试 / 安全验证目标。
 - 默认只监听 `127.0.0.1`，不要直接暴露公网。
 - 默认 `sandbox=local`，工具在宿主进程执行；需要强隔离请使用虚拟机或 Docker 沙箱。
 
@@ -113,7 +113,7 @@ OPENAI_API_KEY=sk-... \
 cmd/artex/        Go 入口
 server/           API、鉴权、调度、内嵌前端
 agent/            Planner / Worker / Guard / 报告
-skills/           CTF / Web 技能包
+skills/           渗透测试 / Web 技能包
 web/              Next.js 前端
   src/styles/leishen.css
   src/app/(auth)/login/

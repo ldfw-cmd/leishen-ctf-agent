@@ -50,7 +50,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </span>
                 <span className="min-w-0 group-data-[collapsible=icon]/sidebar-wrapper:hidden">
                   <span className="leishen-wordmark">{APP_CONFIG.name}</span>
-                  <span className="leishen-wordmark-sub">LEISHEN · CTF AGENT</span>
+                  <span className="leishen-wordmark-sub">LEISHEN · PENTEST AGENT</span>
                 </span>
               </Link>
             </SidebarMenuButton>

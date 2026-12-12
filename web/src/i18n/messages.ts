@@ -37,10 +37,10 @@ export const messages = {
   "common.previous": ["上一页", "Previous page"],
   "common.next": ["下一页", "Next page"],
   "common.version": ["版本", "Version"],
-  "meta.title": ["雷神 · LEISHEN — 自主 CTF 解题智能体", "雷神 · LEISHEN — Autonomous CTF Agent"],
+  "meta.title": ["雷神 · LEISHEN — 自主渗透测试智能体", "雷神 · LEISHEN — Autonomous Pentest Agent"],
   "meta.description": [
-    "本地优先的 CTF 自主解题控制台，规则 / 裁判 / 人工三层防护。",
-    "A local-first autonomous CTF console guarded by rules, LLM review and human approval.",
+    "本地优先的授权渗透测试与漏洞挖掘控制台，规则 / 裁判 / 人工三层防护。",
+    "A local-first authorized pentest and vulnerability-hunting console guarded by rules, LLM review and human approval.",
   ],
   "language.label": ["语言", "Language"],
   "language.change": ["切换语言", "Change language"],
